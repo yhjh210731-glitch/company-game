@@ -7,393 +7,324 @@
 <title>회사원 키우기</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#091629;color:#fff;font-family:Arial,"Noto Sans KR",sans-serif}
-.app{max-width:600px;margin:auto;padding:12px}
-header,.hero,.panel{background:#192e49;border:1px solid #526c89;border-radius:14px;padding:13px;margin-bottom:12px}
-header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.hero{text-align:center;background:#302719;border:2px solid #bd984c}
-.hero .icon{font-size:42px}
-.hero h2{margin:5px}
-button{background:#315578;color:white;border:1px solid #8298b1;border-radius:9px;padding:11px;font-weight:bold;cursor:pointer}
+body{margin:0;background:#172438;color:white;font-family:Arial,sans-serif}
+#game{max-width:500px;margin:auto;padding:12px}
+header,.panel{background:#263a55;border:1px solid #49617e;border-radius:12px;padding:12px;margin-bottom:10px}
+header{display:flex;justify-content:space-between;align-items:center}
+h2{font-size:19px;margin:0}
+h3{font-size:15px;margin:0 0 10px}
+.money{font-weight:bold;color:#ffdf80}
+.gems{color:#8edcff}
+.panel-title{display:flex;justify-content:space-between;margin-bottom:10px}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.slot{aspect-ratio:1;background:#142238;border:1px solid #526982;border-radius:7px;display:flex;align-items:center;justify-content:center;position:relative}
+.employee{width:85%;height:85%;border-radius:7px;background:linear-gradient(135deg,#b6e5ff,#438bc6);color:#102b46;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer}
+.r1{background:linear-gradient(135deg,#ffe3a0,#bd8734)}
+.r2{background:linear-gradient(135deg,#b8f2cb,#379c69)}
+.r3{background:linear-gradient(135deg,#e1c4ff,#8959bd)}
+.r4{background:linear-gradient(135deg,#ffb9b9,#c34f5c)}
+.selected{outline:3px solid #ffe17b}
+button{border:0;border-radius:8px;background:#527ba4;color:white;padding:10px 8px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.4}
-button.active{background:#9b702b}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.slot{height:72px;background:#0a1b30;border:2px solid #536b84;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;overflow:hidden}
-.slot.intern{background:#193d60;border-color:#75b1e5}
-.slot.contract{background:#50391b;border-color:#d9a64f}
-.slot.regular{background:#17483d;border-color:#68c8a0}
-.slot.selected{outline:3px solid gold}
-.slot .icon{font-size:23px}
-.slot small{font-size:9px;text-align:center;line-height:1.2}
-.slot.empty{font-size:20px;color:#8798ad}
-.info{background:#091a2e;padding:10px;border-radius:9px;font-size:12px;line-height:1.8;margin-top:10px}
-.bar{height:13px;background:#07101c;border-radius:20px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:#65c58a;width:100%}
-.muted{color:#b8c9db;font-size:12px}
-hr{border:0;border-top:1px solid #435a75;margin:14px 0}
-#workCanvas{width:100%;background:#07101c;border:1px solid #526b89;border-radius:12px;display:block;touch-action:manipulation}
-.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.stat{background:#0a1a2c;padding:9px;border-radius:9px;font-size:12px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.actions button{flex:1}
+.primary{background:#e5ad45;color:#35230a}
+.green{background:#269b70}
+.info{font-size:11px;color:#bdcde0;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stat{background:#172941;border-radius:8px;text-align:center;padding:9px 3px}
+.stat b{display:block;font-size:17px}
+.stat small{color:#b6c7d9}
+.tasks{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.task{background:#c77b48;border:1px solid #ffc28d;border-radius:6px;padding:9px 2px;text-align:center;font-size:10px;color:#351a0b;font-weight:bold}
+.bar{height:8px;background:#101a29;border-radius:8px;margin-top:8px;overflow:hidden}
+.bar div{height:100%;background:#5cdb9c;width:100%}
 </style>
 </head>
 <body>
-<div class="app">
+<div id="game">
 <header>
-<b>🏢 회사원 키우기</b>
-<span>💰 <b id="money">500</b></span>
-<span>💎 <b id="gems">10</b></span>
+ <h2>🏢 회사원 키우기</h2>
+ <div><span class="money">💰 <b id="money">0</b></span><br>
+ <span class="gems">💎 <b id="gems">20</b></span></div>
 </header>
 
-<div class="hero">
-<div class="icon" id="heroIcon">🔵</div>
-<h2 id="heroRank">소기업 인턴</h2>
-<div>⭐ 명성 <b id="fame">0</b></div>
-<div class="muted" id="hireRank">채용 기본 직급: 인턴</div>
-</div>
-
 <section class="panel">
-<h3>🏢 직급 합성</h3>
-<div class="statgrid">
-<div class="stat">합성 칸: <b id="capacity">30</b></div>
-<div class="stat">보유 배지: <b id="owned">0</b></div>
-</div>
-<div class="grid" id="board"></div>
-<div class="actions">
-<button onclick="hire()">인턴 채용</button>
-<button onclick="mergeSelected()">선택 배지 합성</button>
-<button onclick="expandBoard()">50칸 확장 · 💎 100</button>
-<button onclick="sellSelected()">선택 배지 판매</button>
-</div>
-<div class="info">
-🔵 인턴: 교육·수습 단계<br>
-🟨 계약직: 계약기간이 정해진 단계<br>
-🟩 정규직: 정식 채용 단계<br>
-같은 직급 배지 두 개를 선택하거나 드래그해서 합성할 수 있어.
-</div>
+ <div class="panel-title"><h3>내 회사</h3><span id="company">소기업</span></div>
+ <div class="stats">
+  <div class="stat"><b id="staff">0</b><small>직원 수</small></div>
+  <div class="stat"><b id="best">인턴</b><small>최고 직급</small></div>
+  <div class="stat"><b id="slots">0/30</b><small>합성판</small></div>
+ </div>
 </section>
 
 <section class="panel">
-<h3>⚙️ 자동 시스템</h3>
-<div class="info" id="autoMergeInfo">자동 병합: 잠금 상태</div>
-<button onclick="unlockAutoMerge()">자동 병합 해제 · 💎 50</button>
-<button onclick="runAutoMerge()" id="mergeRun">자동 병합 시작 (30초)</button>
-<div class="info" id="autoHireInfo">자동 채용: 잠금 상태</div>
-<button onclick="unlockAutoHire()">자동 채용 해제 · 💎 50</button>
-<button onclick="runAutoHire()" id="hireRun">자동 채용 시작 (30초)</button>
-<p class="muted">각 자동 기능은 30초간 작동하며, 사용 후 5분의 재사용 대기시간이 있어.</p>
+ <div class="panel-title"><h3>직원 합성</h3><small>같은 직급 2명 합성</small></div>
+ <div class="board" id="board"></div>
+ <div class="actions">
+  <button class="primary" onclick="hire()">무료 인턴 채용</button>
+  <button onclick="expand()">💎 50개로 확장</button>
+ </div>
+ <div class="info">직원을 눌러 선택하고 다른 직원이나 빈 칸을 누르세요.</div>
 </section>
 
 <section class="panel">
-<h3>🚀 공 강화</h3>
-<div class="statgrid">
-<div class="stat">기본 공: <b id="baseBalls">1</b></div>
-<div class="stat">추가 공 강화: <b id="ballUpgrade">0</b></div>
-<div class="stat">현재 공 개수: <b id="totalBalls">1</b></div>
-<div class="stat">공 파괴력: <b id="power">1</b></div>
-</div>
-<div class="actions">
-<button onclick="upgradeBalls()">공 개수 강화 · 💰 <span id="ballCost">100</span></button>
-<button onclick="upgradePower()">파괴력 강화 · 💎 <span id="powerCost">5</span></button>
-</div>
-<div class="info">직급이 높아질수록 기본 공 개수가 증가해. 돈으로 공을 추가하고 보석으로 공의 파괴력을 높일 수 있어.</div>
+ <h3>회사 강화</h3>
+ <div class="actions">
+  <button onclick="upgradeHire()">채용 직급 강화</button>
+  <button onclick="upgradeIncome()">수익 강화</button>
+ </div>
+ <div class="actions">
+  <button onclick="unlockAuto('merge')">자동 합성 해금 💎100</button>
+  <button onclick="unlockAuto('hire')">자동 채용 해금 💎100</button>
+ </div>
+ <div class="info" id="autoInfo">자동 기능은 30초 작동 후 5분 대기합니다.</div>
 </section>
 
 <section class="panel">
-<h3>📋 업무 처리 · 블록 깨기</h3>
-<div class="statgrid">
-<div class="stat">업무 레벨: <b id="level">1</b></div>
-<div class="stat">남은 업무 블록: <b id="jobsLeft">5</b></div>
-</div>
-<div id="jobArea"></div>
-<div class="bar"><i id="jobBar"></i></div>
-<p id="jobHp" class="muted">업무 체력: 20 / 20</p>
-<canvas id="workCanvas" width="520" height="230"></canvas>
-<div class="actions">
-<button onclick="shoot()">⚽ 공 발사</button>
-<button onclick="nextJob()" id="nextJob">다음 업무</button>
-</div>
-<div class="info" id="workMessage">공을 발사해서 업무 블록을 파괴하세요!</div>
-<div class="info">레벨을 클리어할 때마다 보석을 획득해. 레벨이 높아질수록 업무 체력이 증가해.</div>
+ <div class="panel-title"><h3>업무 처리</h3><b>스테이지 <span id="stage">1</span></b></div>
+ <div class="stats">
+  <div class="stat"><b id="balls">1</b><small>공 개수</small></div>
+  <div class="stat"><b id="power">1</b><small>공 위력</small></div>
+  <div class="stat"><b id="hp">10</b><small>업무 HP</small></div>
+ </div>
+ <div style="background:#142238;padding:10px;border-radius:9px;margin-top:10px">
+  <div class="tasks" id="tasks"></div>
+  <div class="bar"><div id="progress"></div></div>
+ </div>
+ <div class="actions">
+  <button class="green" onclick="processWork()">업무 처리</button>
+  <button onclick="upgradeBalls()">공 개수 강화</button>
+  <button onclick="upgradePower()">공 위력 강화</button>
+ </div>
+ <div class="info" id="workInfo">스테이지를 완료하면 보석을 획득합니다.</div>
 </section>
 
 <section class="panel">
-<h3>🏆 업적</h3>
-<div id="achievements" class="info"></div>
+ <h3>훈장 및 기록</h3>
+ <div class="stats">
+  <div class="stat"><b id="clears">0</b><small>업무 완료</small></div>
+  <div class="stat"><b id="medals">0</b><small>훈장</small></div>
+  <div class="stat"><b id="income">0</b><small>초당 수익</small></div>
+ </div>
+ <div class="actions">
+  <button onclick="getMedal()">훈장 받기</button>
+  <button onclick="luckyBox()">행운 상자</button>
+ </div>
 </section>
 </div>
 
 <script>
-const ranks=["인턴","계약직","정규직","주임","대리","과장","차장","부장","이사","상무","전무","부사장","사장","대표이사","회장"];
-const companies=["소기업","중소기업","중견기업","대기업","글로벌기업","지구기업","태양계기업","은하기업","우주기업","차원기업","시공간기업","초월기업"];
-let money=500,gems=10,fame=0;
-let board=Array(30).fill(-1),capacity=30,selected=[];
-let ballUpgrade=0,powerLevel=0;
-let lifetimeMoney=0,hireTier=0;
-let level=1,jobIndex=0,jobsPerLevel=5,jobHP=20,maxJobHP=20;
-let autoMergeUnlocked=false,autoHireUnlocked=false;
-let autoMergeUntil=0,autoHireUntil=0;
-let autoMergeReady=0,autoHireReady=0;
-let shooting=false;
+const ranks=[
+'인턴','계약직','사원','주임','대리','과장','차장','부장',
+'팀장','실장','이사','상무','전무','부사장','사장','회장',
+'그룹 회장','재벌 총수','지구 기업 인턴','지구 기업 사원',
+'태양계 기업 인턴','태양계 기업 사원','은하 기업 인턴',
+'은하 기업 사원','우주 기업 인턴','우주 기업 회장'
+];
+
+let money=0,gems=20;
+let size=30;
+let employees=Array(50).fill(0);
+let selected=-1;
+let hireRank=0,incomeLevel=0;
+let balls=1,power=1,ballLevel=0,powerLevel=0;
+let stage=1,hp=10,maxHp=10,clears=0,medals=0;
+let autoMerge=false,autoHire=false;
+let mergeUntil=0,hireUntil=0,mergeNext=0,hireNext=0;
 
 function rankName(n){
- return companies[Math.floor(n/ranks.length)%companies.length]+" "+ranks[n%ranks.length];
+ return ranks[n] || '초대형 기업 직급 '+(n-ranks.length+1);
 }
-function rankIcon(n){
- if(n%ranks.length===0)return "🔵";
- if(n%ranks.length===1)return "🟨";
- if(n%ranks.length===2)return "🟩";
- return ["🔷","🔶","💠","🏅","🎖️","🏆","👑"][Math.min(6,Math.floor((n%ranks.length-3)/2))];
-}
-function rankClass(n){
- if(n%ranks.length===0)return "intern";
- if(n%ranks.length===1)return "contract";
- if(n%ranks.length===2)return "regular";
- return "";
-}
-function baseBalls(){
- let best=Math.max(0,...board);
- return 1+Math.floor(best/3);
-}
-function totalBalls(){return baseBalls()+ballUpgrade}
-function power(){return 1+powerLevel}
-function ballCost(){return Math.floor(100*Math.pow(1.55,ballUpgrade))}
-function powerCost(){return Math.floor(5*Math.pow(1.45,powerLevel))}
-function addMoney(n){
- money+=n;lifetimeMoney+=n;
- updateHireTier();
-}
-function updateHireTier(){
- let target=0,threshold=1000;
- while(lifetimeMoney>=threshold){
-  target++;
-  threshold=Math.floor(1000*Math.pow(2.1,target));
-  if(target>10000)break;
+function moneyText(n){return Math.floor(n).toLocaleString('ko-KR')}
+
+function render(){
+ document.getElementById('money').textContent=moneyText(money);
+ document.getElementById('gems').textContent=moneyText(gems);
+ document.getElementById('staff').textContent=employees.filter(Boolean).length;
+ let highest=Math.max(0,...employees);
+ document.getElementById('best').textContent=rankName(highest);
+ document.getElementById('slots').textContent=employees.slice(0,size).filter(Boolean).length+'/'+size;
+ document.getElementById('company').textContent=highest>=18?'초대형 기업':highest>=8?'중견 기업':'소기업';
+ document.getElementById('balls').textContent=balls;
+ document.getElementById('power').textContent=power;
+ document.getElementById('hp').textContent=hp;
+ document.getElementById('stage').textContent=stage;
+ document.getElementById('clears').textContent=clears;
+ document.getElementById('medals').textContent=medals;
+ document.getElementById('income').textContent=moneyText(employees.filter(Boolean).length*(1+highest)*(.2+incomeLevel*.2));
+
+ const board=document.getElementById('board');
+ board.innerHTML='';
+ for(let i=0;i<size;i++){
+  let cell=document.createElement('div');
+  cell.className='slot'+(selected===i?' selected':'');
+  if(employees[i]){
+   let badge=document.createElement('div');
+   badge.className='employee r'+(employees[i]%5);
+   badge.textContent=employees[i]===0?'인':employees[i]===1?'계':'직';
+   badge.title=rankName(employees[i]);
+   cell.appendChild(badge);
+   let label=document.createElement('small');
+   label.style.cssText='position:absolute;bottom:1px;font-size:8px';
+   label.textContent=rankName(employees[i]);
+   cell.appendChild(label);
+  }
+  cell.onclick=()=>choose(i);
+  board.appendChild(cell);
  }
- hireTier=Math.max(hireTier,target);
+ renderTasks();
+ save();
 }
+
+function choose(i){
+ if(selected<0){
+  if(employees[i])selected=i;
+ }else if(selected===i){
+  selected=-1;
+ }else{
+  if(!employees[selected]){selected=-1;render();return}
+  if(!employees[i]){
+   employees[i]=employees[selected];
+   employees[selected]=0;
+  }else if(employees[i]===employees[selected]){
+   employees[i]++;
+   employees[selected]=0;
+   money+=employees[i]*5;
+  }else{
+   [employees[i],employees[selected]]=[employees[selected],employees[i]];
+  }
+  selected=-1;
+ }
+ render();
+}
+
+function hire(){
+ let i=employees.slice(0,size).findIndex(x=>x===0);
+ if(i<0){alert('합성판이 가득 찼습니다.');return}
+ employees[i]=hireRank;
+ render();
+}
+
+function expand(){
+ if(size>=50){alert('이미 최대 칸입니다.');return}
+ if(gems<50){alert('보석이 부족합니다.');return}
+ gems-=50;size=50;render();
+}
+
+function upgradeHire(){
+ let cost=500*(hireRank+1);
+ if(money<cost){alert('자금이 부족합니다. 필요 금액: '+cost);return}
+ money-=cost;hireRank++;render();
+}
+function upgradeIncome(){
+ let cost=100*(incomeLevel+1);
+ if(money<cost){alert('자금이 부족합니다.');return}
+ money-=cost;incomeLevel++;render();
+}
+
+function unlockAuto(type){
+ if(type==='merge'&&autoMerge){alert('자동 합성은 이미 해금됐습니다.');return}
+ if(type==='hire'&&autoHire){alert('자동 채용은 이미 해금됐습니다.');return}
+ if(gems<100){alert('보석 100개가 필요합니다.');return}
+ gems-=100;
+ if(type==='merge')autoMerge=true;
+ else autoHire=true;
+ render();
+}
+
+function upgradeBalls(){
+ let cost=50*(ballLevel+1);
+ if(money<cost){alert('자금이 부족합니다.');return}
+ money-=cost;ballLevel++;balls++;render();
+}
+function upgradePower(){
+ let cost=10*(powerLevel+1);
+ if(gems<cost){alert('보석이 부족합니다.');return}
+ gems-=cost;powerLevel++;power++;render();
+}
+
+function processWork(){
+ hp-=balls*power;
+ if(hp<=0){
+  clears++;
+  let reward=5+stage;
+  gems+=reward;
+  money+=stage*10;
+  stage++;
+  maxHp=10+stage*5;
+  hp=maxHp;
+  alert('업무 완료! 보석 '+reward+'개 획득!');
+ }
+ render();
+}
+
+function renderTasks(){
+ let el=document.getElementById('tasks');
+ el.innerHTML='';
+ for(let i=0;i<10;i++){
+  let b=document.createElement('div');
+  b.className='task';
+  b.textContent='업무';
+  el.appendChild(b);
+ }
+ document.getElementById('progress').style.width=(hp/maxHp*100)+'%';
+ document.getElementById('workInfo').textContent='현재 업무 HP '+hp+' / '+maxHp;
+}
+
+function getMedal(){
+ if(clears<=medals){alert('업무를 더 완료해야 합니다.');return}
+ medals++;gems+=10;render();
+}
+function luckyBox(){
+ let reward=5+Math.floor(Math.random()*16);
+ gems+=reward;alert('보석 '+reward+'개 획득!');render();
+}
+
 function save(){
- localStorage.setItem("companyRaiseSave",JSON.stringify({
- money,gems,fame,board,capacity,ballUpgrade,powerLevel,
- lifetimeMoney,hireTier,level,jobIndex,jobHP,maxJobHP,
- autoMergeUnlocked,autoHireUnlocked,autoMergeReady,autoHireReady
+ localStorage.setItem('companyGrow',JSON.stringify({
+ money,gems,size,employees,hireRank,incomeLevel,balls,power,
+ ballLevel,powerLevel,stage,hp,maxHp,clears,medals,
+ autoMerge,autoHire,mergeUntil,hireUntil,mergeNext,hireNext
  }));
 }
 function load(){
  try{
-  let s=JSON.parse(localStorage.getItem("companyRaiseSave"));
-  if(!s)return;
-  for(let k of Object.keys(s)){
-   if(k in window)continue;
-  }
-  money=s.money??500;gems=s.gems??10;fame=s.fame??0;
-  board=s.board??Array(30).fill(-1);capacity=s.capacity??30;
-  ballUpgrade=s.ballUpgrade??0;powerLevel=s.powerLevel??0;
-  lifetimeMoney=s.lifetimeMoney??0;hireTier=s.hireTier??0;
-  level=s.level??1;jobIndex=s.jobIndex??0;
-  jobHP=s.jobHP??20;maxJobHP=s.maxJobHP??20;
-  autoMergeUnlocked=s.autoMergeUnlocked??false;
-  autoHireUnlocked=s.autoHireUnlocked??false;
-  autoMergeReady=s.autoMergeReady??0;autoHireReady=s.autoHireReady??0;
+  let s=JSON.parse(localStorage.getItem('companyGrow'));
+  if(s)Object.assign(window,s);
  }catch(e){}
 }
-function update(){
- document.getElementById("money").textContent=Math.floor(money);
- document.getElementById("gems").textContent=gems;
- document.getElementById("fame").textContent=fame;
- let best=Math.max(0,...board);
- document.getElementById("heroRank").textContent=rankName(best);
- document.getElementById("heroIcon").textContent=rankIcon(best);
- document.getElementById("hireRank").textContent="채용 기본 직급: "+rankName(hireTier);
- document.getElementById("capacity").textContent=capacity;
- document.getElementById("owned").textContent=board.filter(x=>x>=0).length;
- document.getElementById("baseBalls").textContent=baseBalls();
- document.getElementById("ballUpgrade").textContent=ballUpgrade;
- document.getElementById("totalBalls").textContent=totalBalls();
- document.getElementById("power").textContent=power();
- document.getElementById("ballCost").textContent=ballCost();
- document.getElementById("powerCost").textContent=powerCost();
- document.getElementById("level").textContent=level;
- document.getElementById("jobsLeft").textContent=jobsPerLevel-jobIndex;
- document.getElementById("jobHp").textContent="업무 체력: "+Math.max(0,jobHP)+" / "+maxJobHP;
- document.getElementById("jobBar").style.width=(100*jobHP/maxJobHP)+"%";
- document.getElementById("autoMergeInfo").textContent="자동 병합: "+(autoMergeUnlocked?"해제됨":"잠금 상태");
- document.getElementById("autoHireInfo").textContent="자동 채용: "+(autoHireUnlocked?"해제됨":"잠금 상태");
- document.getElementById("board").innerHTML="";
- board.slice(0,capacity).forEach((n,i)=>{
-  let el=document.createElement("div");
-  el.className="slot "+(n<0?"empty":rankClass(n))+(selected.includes(i)?" selected":"");
-  el.dataset.index=i;
-  el.innerHTML=n<0?"＋":'<span class="icon">'+rankIcon(n)+'</span><small>'+rankName(n)+'</small>';
-  el.onclick=()=>selectSlot(i);
-  el.addEventListener("pointerdown",e=>dragStart(e,i));
-  document.getElementById("board").appendChild(el);
- });
- document.getElementById("achievements").innerHTML=
- "🏅 보유 자금: "+Math.floor(money)+"원<br>"+
- "⭐ 명성: "+fame+"<br>📋 업무 레벨: "+level+"<br>"+
- "⚽ 공 개수: "+totalBalls()+"개<br>💥 파괴력: "+power();
- drawCanvas();save();
-}
-function selectSlot(i){
- if(board[i]<0)return;
- if(selected.includes(i))selected=selected.filter(x=>x!==i);
- else selected.push(i);
- if(selected.length===2){merge(selected[0],selected[1]);selected=[];}
- update();
-}
-function merge(a,b){
- if(a===b||board[a]<0||board[a]!==board[b])return false;
- board[a]++;board[b]=-1;fame++;
- return true;
-}
-function mergeSelected(){
- if(selected.length!==2)return;
- merge(selected[0],selected[1]);selected=[];update();
-}
-function dragStart(e,i){
- if(board[i]<0)return;
- let el=e.currentTarget;
- el.setPointerCapture(e.pointerId);
- el.onpointerup=ev=>{
-  let target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest(".slot");
-  if(!target)return;
-  let j=Number(target.dataset.index);
-  if(i===j)return;
-  if(board[j]<0){board[j]=board[i];board[i]=-1;}
-  else merge(i,j);
-  selected=[];update();
- };
-}
-function hire(){
- let slot=board.slice(0,capacity).indexOf(-1);
- if(slot<0){alert("합성 칸이 가득 찼습니다.");return;}
- let cost=Math.floor(100*Math.pow(1.3,hireTier));
- if(money<cost){alert("채용 자금이 부족합니다.");return;}
- money-=cost;
- board[slot]=hireTier;
- update();
-}
-function expandBoard(){
- if(capacity>=50)return;
- if(gems<100){alert("보석 100개가 필요합니다.");return;}
- gems-=100;capacity=50;board.length=50;
- while(board.length<50)board.push(-1);
- update();
-}
-function sellSelected(){
- if(!selected.length)return;
- selected.forEach(i=>{
-  if(board[i]>=0){addMoney(50*(board[i]+1));board[i]=-1;}
- });
- selected=[];update();
-}
-function upgradeBalls(){
- let c=ballCost();
- if(money<c){alert("돈이 부족합니다.");return;}
- money-=c;ballUpgrade++;update();
-}
-function upgradePower(){
- let c=powerCost();
- if(gems<c){alert("보석이 부족합니다.");return;}
- gems-=c;powerLevel++;update();
-}
-function unlockAutoMerge(){
- if(autoMergeUnlocked)return;
- if(gems<50){alert("보석 50개가 필요합니다.");return;}
- gems-=50;autoMergeUnlocked=true;update();
-}
-function unlockAutoHire(){
- if(autoHireUnlocked)return;
- if(gems<50){alert("보석 50개가 필요합니다.");return;}
- gems-=50;autoHireUnlocked=true;update();
-}
-function runAutoMerge(){
+
+function automatic(){
  let now=Date.now();
- if(!autoMergeUnlocked)return alert("먼저 자동 병합을 해제하세요.");
- if(now<autoMergeReady)return alert("재사용 대기시간이 남았습니다.");
- autoMergeUntil=now+30000;autoMergeReady=now+300000;
- update();
-}
-function runAutoHire(){
- let now=Date.now();
- if(!autoHireUnlocked)return alert("먼저 자동 채용을 해제하세요.");
- if(now<autoHireReady)return alert("재사용 대기시간이 남았습니다.");
- autoHireUntil=now+30000;autoHireReady=now+300000;
- update();
-}
-function autoMerge(){
- for(let i=0;i<capacity;i++){
-  if(board[i]<0)continue;
-  for(let j=i+1;j<capacity;j++){
-   if(board[i]===board[j]&&board[j]>=0){
-    merge(i,j);return true;
+ if(autoHire){
+  if(now>=hireUntil&&now>=hireNext){
+   hireUntil=now+30000;hireNext=now+330000;
+  }
+  if(now<hireUntil)hire();
+ }
+ if(autoMerge){
+  if(now>=mergeUntil&&now>=mergeNext){
+   mergeUntil=now+30000;mergeNext=now+330000;
+  }
+  if(now<mergeUntil){
+   for(let i=0;i<size;i++){
+    if(!employees[i])continue;
+    let j=employees.findIndex((v,k)=>k<size&&k!==i&&v===employees[i]);
+    if(j>=0){employees[i]++;employees[j]=0;break}
    }
   }
  }
- return false;
-}
-function tick(){
- let now=Date.now();
- if(now<autoMergeUntil)autoMerge();
- if(now<autoHireUntil){
-  let slot=board.slice(0,capacity).indexOf(-1);
-  let cost=Math.floor(100*Math.pow(1.3,hireTier));
-  if(slot>=0&&money>=cost){
-   money-=cost;board[slot]=hireTier;
-  }
- }
- update();
-}
-function unlockWorkMessage(t){document.getElementById("workMessage").textContent=t;}
-function startJob(){
- maxJobHP=Math.floor(20*Math.pow(1.32,level-1));
- jobHP=maxJobHP;
-}
-function drawCanvas(){
- let c=document.getElementById("workCanvas"),ctx=c.getContext("2d");
- ctx.clearRect(0,0,c.width,c.height);
- ctx.fillStyle="#07101c";ctx.fillRect(0,0,c.width,c.height);
- ctx.fillStyle="#d7e6f5";ctx.font="bold 16px Arial";
- ctx.fillText("업무 레벨 "+level,15,25);
- let bx=160,by=55,bw=200,bh=90;
- ctx.fillStyle="#9b702b";ctx.fillRect(bx,by,bw,bh);
- ctx.strokeStyle="#ffe0a0";ctx.lineWidth=3;ctx.strokeRect(bx,by,bw,bh);
- ctx.fillStyle="#fff";ctx.font="bold 22px Arial";
- ctx.textAlign="center";ctx.fillText("📋 업무",bx+bw/2,by+55);
- ctx.textAlign="left";
- ctx.fillStyle="#fff";ctx.font="14px Arial";
- ctx.fillText("남은 체력 "+Math.max(0,jobHP),15,190);
- ctx.fillText("공 "+totalBalls()+"개 / 파괴력 "+power(),15,212);
-}
-function shoot(){
- if(shooting)return;
- if(jobHP<=0)return alert("다음 업무 버튼을 눌러주세요.");
- shooting=true;
- let damage=totalBalls()*power();
- jobHP-=damage;
- if(jobHP<=0){
-  jobHP=0;jobIndex++;
-  unlockWorkMessage("업무 블록 파괴 성공! 남은 업무 "+(jobsPerLevel-jobIndex)+"개");
-  if(jobIndex>=jobsPerLevel){
-   let reward=5+Math.floor(level*1.5);
-   gems+=reward;addMoney(level*100);fame+=level;
-   level++;jobIndex=0;jobsPerLevel=5;
-   startJob();
-   unlockWorkMessage("🎉 레벨 클리어! 보석 "+reward+"개와 돈 "+((level-1)*100)+"원을 획득했습니다!");
-  }else startJob();
- }else unlockWorkMessage("업무에 "+damage+" 피해를 줬습니다!");
- shooting=false;update();
-}
-function nextJob(){
- if(jobHP>0)return alert("현재 업무를 먼저 파괴하세요.");
- startJob();update();
 }
 load();
-if(board.length<capacity){while(board.length<capacity)board.push(-1);}
-startJob();
-update();
-setInterval(tick,1000);
+render();
+setInterval(()=>{
+ let count=employees.filter(Boolean).length;
+ let highest=Math.max(0,...employees);
+ money+=count*(1+highest)*(.2+incomeLevel*.2)/5;
+ automatic();
+ render();
+},5000);
 </script>
 </body>
 </html>
